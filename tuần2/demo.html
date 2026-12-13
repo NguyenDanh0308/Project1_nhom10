@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>Quản lý hồ sơ người học</h2>
+    <button onclick="saveUsers()">Lưu hồ sơ</button>
+    <button onclick="showUsers()">Xem hồ sơ</button>
+    <p id="result"></p>
+    <script>
+      let users = [
+        {
+          id: 1,
+          name: "Danh",
+          completedLessons: ["Bai1"],
+          scores: [8],
+          currentLesson: "Bai2",
+        },
+        {
+          id: 2,
+          name: "Huy",
+          completedLessons: ["Bai1", "Bai2"],
+          scores: [9, 7],
+          currentLesson: "Bai3",
+        },
+        {
+          id: 3,
+          name: "Phượng",
+          completedLessons: ["Bai5", "Bai2", "Bai3"],
+          scores: [10, 9, 8],
+          currentLesson: "Bai4",
+        },
+      ];
+      function saveUsers() {
+        localStorage.setItem("project1_users", JSON.stringify(users));
+      }
+      function showUsers() {
+        let data = localStorage.getItem("project1_users");
+        let savedUsers = JSON.parse(data);
+        document.getElementById("result").innerHTML =
+        JSON.stringify(savedUsers);
+      }
+    </script>
+  </body>
+</html>
