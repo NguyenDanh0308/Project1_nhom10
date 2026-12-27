@@ -46,9 +46,109 @@ function gradeQuiz(lesson, answers) {
     details: details
   };
 }
+var PROFILE_AVATAR_COLORS = [
+  "#1a73e8", "#d93025", "#188038", "#e37400",
+  "#9334e6", "#12a5af", "#c2185b", "#5f6368"
+];
+
+function profileAvatar(profile) {
+  var name = "";
+  var seed = "";
+  if (typeof profile === "string") {
+    name = profile;
+    seed = profile;
+  } else if (profile) {
+    name = profile.name || profile.displayName || "";
+    seed = profile.id || name;
+  }
+  name = String(name).trim();
+  var initial = name ? name.charAt(0).toUpperCase() : "?";
+  var hash = 0;
+  var text = String(seed || name || initial);
+  for (var i = 0; i < text.length; i++) {
+    hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
+  }
+  return {
+    initial: initial,
+    color: PROFILE_AVATAR_COLORS[hash % PROFILE_AVATAR_COLORS.length]
+  };
+}
+
+function createProfileAvatar(profile, size) {
+  var avatar = profileAvatar(profile);
+  var el = document.createElement("span");
+  var px = size || 40;
+  el.className = "profile-avatar";
+  el.textContent = avatar.initial;
+  el.setAttribute("aria-hidden", "true");
+  el.style.display = "inline-flex";
+  el.style.alignItems = "center";
+  el.style.justifyContent = "center";
+  el.style.width = px + "px";
+  el.style.height = px + "px";
+  el.style.borderRadius = "50%";
+  el.style.backgroundColor = avatar.color;
+  el.style.color = "#ffffff";
+  el.style.fontWeight = "600";
+  el.style.fontSize = Math.round(px * 0.45) + "px";
+  el.style.lineHeight = "1";
+  el.style.flexShrink = "0";
+  return el;
+}
+
+function loadProfiles() {
+  var keys = ["hn-accounts", "hn-profiles"];
+  for (var i = 0; i < keys.length; i++) {
+    try {
+      var parsed = JSON.parse(localStorage.getItem(keys[i]) || "[]");
+      if (Array.isArray(parsed)) {
+        return parsed;
+      }
+    } catch (e) {}
+  }
+  return [];
+}
+
+function resolveProfileEntry(profiles) {
+  var list = Array.isArray(profiles) ? profiles : loadProfiles();
+  if (list.length === 0) {
+    return { action: "create", profile: null };
+  }
+  if (list.length === 1) {
+    return { action: "enter", profile: list[0] };
+  }
+  return { action: "choose", profile: null };
+}
+
+function autoEnterSingleProfile(profiles) {
+  var entry = resolveProfileEntry(profiles);
+  if (entry.action !== "enter") {
+    return entry;
+  }
+  var profile = entry.profile;
+  try {
+    if (profile && profile.id) {
+      localStorage.setItem("hn-current-account", profile.id);
+    }
+  } catch (e) {}
+  document.querySelectorAll("[data-profile-picker], #profilePicker, #profileSelect").forEach(function (el) {
+    el.hidden = true;
+  });
+  if (typeof window.onProfileSelected === "function") {
+    window.onProfileSelected(profile);
+  }
+  window.dispatchEvent(new CustomEvent("hocnhe:profile-selected", { detail: profile }));
+  return entry;
+}
+
 window.HocNheTV2 = {
   lessons: LESSONS,
-  gradeQuiz: gradeQuiz
+  gradeQuiz: gradeQuiz,
+  profileAvatar: profileAvatar,
+  createProfileAvatar: createProfileAvatar,
+  loadProfiles: loadProfiles,
+  resolveProfileEntry: resolveProfileEntry,
+  autoEnterSingleProfile: autoEnterSingleProfile
 };
 
 var downloaded = loadSet("hn-downloaded");
@@ -490,5 +590,6 @@ if ("serviceWorker" in navigator) {
 
 updateNetStatus();
 checkWeakNet();
+autoEnterSingleProfile();
 updateProgress();
 renderGrid();
