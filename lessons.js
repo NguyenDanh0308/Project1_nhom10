@@ -231,6 +231,12 @@ var LESSONS = [
         "hint": "Đoạn văn khác bài văn ở số ý chính như thế nào?",
         "explanation": "Một đoạn văn nghị luận chuẩn chỉ tập trung vào một ý chính duy nhất."
       }
+    ],
+    "goal": "Viết được đoạn văn nghị luận khoảng 200 chữ có câu chủ đề rõ ràng, lý lẽ kèm dẫn chứng và câu kết khẳng định lại ý kiến.",
+    "examples": [
+      "Câu chủ đề: \"Đọc sách mỗi ngày giúp học sinh mở rộng hiểu biết và rèn khả năng diễn đạt.\"",
+      "Lý lẽ kèm dẫn chứng: người đọc thường xuyên gặp nhiều cách dùng từ hay, ví dụ khi đọc truyện ngắn, em học được cách miêu tả nhân vật sinh động.",
+      "Câu kết: \"Vì vậy, mỗi học sinh nên dành ít nhất 15 phút mỗi ngày để đọc sách.\""
     ]
   },
   {
@@ -285,6 +291,12 @@ var LESSONS = [
         "hint": "Nguyên liệu của quang hợp gồm ánh sáng, nước và khí gì?",
         "explanation": "Đất màu không phải nguyên liệu trực tiếp; nguyên liệu là ánh sáng, nước và carbon dioxide."
       }
+    ],
+    "goal": "Nêu được nguyên liệu, sản phẩm và vai trò của quang hợp, đồng thời giải thích vì sao cây cần đủ ánh sáng và nước.",
+    "examples": [
+      "Lá cây nhận ánh sáng, nước từ rễ và khí CO2 từ không khí để tạo chất hữu cơ và giải phóng O2.",
+      "Cây để trong bóng tối lâu ngày lá nhạt màu và sinh trưởng chậm vì quang hợp yếu.",
+      "Trồng cây nơi đủ nắng và tưới đủ nước giúp cây quang hợp tốt, lớn nhanh và cho năng suất cao."
     ]
   },
   {
@@ -339,6 +351,12 @@ var LESSONS = [
         "hint": "Khi khai triển (a + b)², số hạng ở giữa là gì?",
         "explanation": "Lỗi phổ biến nhất là quên số hạng 2ab ở giữa, viết thành a² + b²."
       }
+    ],
+    "goal": "Thuộc ba hằng đẳng thức cơ bản, khai triển và nhận dạng được (a + b)², (a − b)², a² − b² để tính nhẩm nhanh.",
+    "examples": [
+      "(x + 3)² = x² + 6x + 9, trong đó 6x là số hạng 2ab không được quên.",
+      "(x − 5)² = x² − 10x + 25.",
+      "Tính nhẩm 102 × 98 = (100 + 2)(100 − 2) = 100² − 2² = 9996."
     ]
   },
   {
@@ -393,6 +411,12 @@ var LESSONS = [
         "hint": "Hai phân số khác mẫu có cộng trực tiếp tử với nhau được không?",
         "explanation": "Phải quy đồng mẫu số trước, rồi mới cộng các tử số."
       }
+    ],
+    "goal": "Cộng, trừ được hai phân số cùng mẫu và khác mẫu, biết quy đồng mẫu số và rút gọn kết quả về phân số tối giản.",
+    "examples": [
+      "Cùng mẫu: 2/7 + 3/7 = 5/7.",
+      "Khác mẫu: 1/2 + 1/4 = 2/4 + 1/4 = 3/4.",
+      "Rút gọn: 10/15 chia cả tử và mẫu cho 5 được 2/3."
     ]
   },
   {
@@ -447,6 +471,12 @@ var LESSONS = [
         "hint": "Sau did not, động từ chính ở dạng nào?",
         "explanation": "Sau did not, động từ về nguyên mẫu buy, không giữ dạng bought."
       }
+    ],
+    "goal": "Nhận biết và dùng được thì quá khứ đơn với động từ có quy tắc, bất quy tắc, câu phủ định và câu hỏi với Did.",
+    "examples": [
+      "I watched a film yesterday. (Hôm qua tôi đã xem một bộ phim.)",
+      "She went to school by bus last week. (go đổi thành went)",
+      "Did you see him two days ago? — No, I did not see him. (Sau did, động từ về nguyên mẫu see)"
     ]
   },
   {
@@ -501,6 +531,12 @@ var LESSONS = [
         "hint": "Máy dùng chung, tài khoản của mình thì phải làm gì trước khi rời máy?",
         "explanation": "Đăng xuất để bảo vệ tài khoản và giữ bản dự phòng của riêng mình."
       }
+    ],
+    "goal": "Phân biệt được tệp và thư mục, đặt tên tệp rõ ràng, sắp xếp dữ liệu học tập theo môn và bảo vệ dữ liệu khi dùng máy chung.",
+    "examples": [
+      "baitap.docx là tệp văn bản, anh.png là tệp hình ảnh, phần mở rộng cho biết loại tệp.",
+      "Đặt tên rõ ràng: Toan_PhanSo_27-12, lưu trong thư mục riêng của môn Toán.",
+      "Học trên máy dùng chung xong thì lưu bản dự phòng vào USB và đăng xuất tài khoản."
     ]
   },
   {
@@ -555,6 +591,12 @@ var LESSONS = [
         "hint": "Từ láy được tạo ra bằng cách lặp lại điều gì?",
         "explanation": "Từ láy lặp lại âm đầu, vần hoặc cả tiếng, ví dụ long lanh, xinh xắn."
       }
+    ],
+    "goal": "Phân biệt được từ ghép và từ láy bằng quan hệ nghĩa và sự lặp âm, áp dụng mẹo tách tiếng để nhận diện nhanh.",
+    "examples": [
+      "\"học tập\" là từ ghép vì cả \"học\" và \"tập\" đều có nghĩa rõ.",
+      "\"long lanh\" là từ láy vì có sự lặp âm và các tiếng không tách ra dùng độc lập với nghĩa gốc.",
+      "\"mặt mũi\" là từ ghép, còn \"mênh mông\" là từ láy."
     ]
   },
   {
@@ -609,6 +651,12 @@ var LESSONS = [
         "hint": "Nước thấm xuống lòng đất được gọi là nước gì?",
         "explanation": "Nước thấm xuống đất tạo thành nước ngầm."
       }
+    ],
+    "goal": "Trình bày được các giai đoạn bốc hơi, ngưng tụ, mưa và dòng chảy trong vòng tuần hoàn nước, nêu được ảnh hưởng của phá rừng và ô nhiễm.",
+    "examples": [
+      "Nước biển bốc hơi dưới nắng, hơi nước lên cao gặp lạnh ngưng tụ thành mây.",
+      "Mây nặng hạt nước rơi xuống thành mưa, một phần chảy thành sông suối về biển.",
+      "Phá rừng đầu nguồn khiến nước mưa chảy nhanh gây lũ, mùa khô lại thiếu nước."
     ]
   },
   {
@@ -663,6 +711,12 @@ var LESSONS = [
         "hint": "Lực nào của Trái Đất kéo mọi vật xuống mặt đất?",
         "explanation": "Trọng lực hút mọi vật về phía Trái Đất nên vật thả ra luôn rơi xuống."
       }
+    ],
+    "goal": "Nêu được tác dụng của lực lên chuyển động, vai trò của lực ma sát và trọng lực trong đời sống hằng ngày.",
+    "examples": [
+      "Chân cầu thủ đá vào bóng làm bóng bắt đầu chuyển động và đổi hướng.",
+      "Đế giày có rãnh giúp tăng ma sát để đi không bị trượt; phanh xe cũng nhờ ma sát để dừng lại.",
+      "Thả một viên bi, trọng lực kéo viên bi rơi xuống đất."
     ]
   }
 ];

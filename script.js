@@ -148,7 +148,10 @@ window.HocNheTV2 = {
   createProfileAvatar: createProfileAvatar,
   loadProfiles: loadProfiles,
   resolveProfileEntry: resolveProfileEntry,
-  autoEnterSingleProfile: autoEnterSingleProfile
+  autoEnterSingleProfile: autoEnterSingleProfile,
+  normalizeText: function (text) {
+    return String(text).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+  }
 };
 
 var downloaded = loadSet("hn-downloaded");
@@ -246,8 +249,12 @@ function clearDownloads() {
   }
 }
 
+function normalizeText(text) {
+  return String(text).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+}
+
 function renderGrid() {
-  var keyword = searchInput.value.trim().toLowerCase();
+  var keyword = normalizeText(searchInput.value.trim());
   grid.innerHTML = "";
   var visible = 0;
   LESSONS.forEach(function (lesson) {
@@ -257,7 +264,7 @@ function renderGrid() {
     if (offlineOnly.checked && !downloaded.has(lesson.id)) {
       return;
     }
-    if (keyword && (lesson.title + " " + lesson.subject).toLowerCase().indexOf(keyword) === -1) {
+    if (keyword && normalizeText(lesson.title + " " + lesson.subject).indexOf(keyword) === -1) {
       return;
     }
     visible++;
