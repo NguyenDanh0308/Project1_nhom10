@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Nhẹ</title>
+</head>
+<body>
+    <section id="profileSection">
+        <h1>HỌC NHẸ</h1>
+        <p>Học tập đơn giản, mọi lúc mọi nơi</p>
+
+        <h2>Chào mừng bạn đến với Học Nhẹ!</h2>
+        <p>Vui lòng tạo hoặc chọn hồ sơ để bắt đầu học.</p>
+
+        <h3>Tạo hồ sơ mới</h3>
+
+        <label for="nameInput">Tên học sinh:</label>
+        <input type="text" id="nameInput" placeholder="Nhập tên học sinh">
+
+        <br><br>
+
+        <label for="gradeInput">Lớp:</label>
+        <select id="gradeInput">
+            <option value="">Chọn lớp</option>
+            <option value="6">Lớp 6</option>
+            <option value="7">Lớp 7</option>
+            <option value="8">Lớp 8</option>
+            <option value="9">Lớp 9</option>
+        </select>
+
+        <br><br>
+
+        <label for="avatarInput">Biểu tượng đại diện:</label>
+        <input type="text" id="avatarInput" placeholder="Ví dụ: 😊">
+
+        <br><br>
+
+        <button id="createBtn">Tạo hồ sơ</button>
+
+        <hr>
+
+        <h3>Chọn hồ sơ học sinh</h3>
+        <div id="profileList"></div>
+    </section>
+
+    <div id="learningApp" hidden>
+        <header>
+            <h1>HỌC NHẸ</h1>
+            <p>Học tập đơn giản, mọi lúc mọi nơi</p>
+
+            <p id="currentProfile">Đang sử dụng hồ sơ</p>
+            <button id="switchBtn">Đổi hồ sơ</button>
+
+            <p id="netStatus">Đang kiểm tra kết nối...</p>
+            <p id="weakNetBanner" hidden>
+                Kết nối mạng yếu. Bạn vẫn có thể học bài đã tải.
+            </p>
+        </header>
+
+        <main>
+            <section>
+                <h2>Tiến độ học tập</h2>
+                <p id="progressPill">0% hoàn thành</p>
+                <progress id="progressFill" value="0" max="100"></progress>
+                <p id="progressText">Chưa có dữ liệu học tập</p>
+            </section>
+
+            <section id="bai-hoc">
+                <h2>Danh sách bài học</h2>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Tìm kiếm bài học..."
+                >
+
+                <div id="filters"></div>
+
+                <label>
+                    <input type="checkbox" id="offlineOnly">
+                    Chỉ hiển thị bài học đã tải
+                </label>
+
+                <br><br>
+
+                <button id="downloadAllBtn">
+                    Tải tất cả bài học
+                </button>
+
+                <button id="clearDownloadsBtn">
+                    Xóa bài đã tải
+                </button>
+
+                <p id="storageText"></p>
+                <p id="packText"></p>
+
+                <div id="resumeBox" hidden>
+                    <p id="resumeText"></p>
+                    <button id="resumeBtn">Tiếp tục học</button>
+                </div>
+
+                <div id="lessonGrid"></div>
+
+                <p id="emptyText" hidden>
+                    Không tìm thấy bài học.
+                </p>
+            </section>
+
+            <section id="lessonView" hidden>
+                <button id="backBtn">Quay lại danh sách</button>
+
+                <p id="lvSubject"></p>
+                <h2 id="lvTitle"></h2>
+                <p id="lvMeta"></p>
+                <p id="lvGoal"></p>
+
+                <div id="lvExamples"></div>
+                <div id="lvBody"></div>
+                <div id="lvPoints"></div>
+
+                <h3>Câu hỏi kiểm tra</h3>
+                <div id="lvQuiz"></div>
+
+                <button id="quizSubmit">Nộp bài</button>
+                <p id="quizResult"></p>
+
+                <button id="lvDownloadBtn">Tải bài học</button>
+                <p id="lvDownloadedNote"></p>
+
+                <div id="lvExampleBox"></div>
+            </section>
+
+            <hr>
+
+            <section>
+                <h2>Tiến độ học tập cá nhân</h2>
+                <div id="progressList">
+                    Chưa có tiến độ học tập.
+                </div>
+            </section>
+
+            <hr>
+
+            <section>
+                <h2>Quản lý phiên học</h2>
+
+                <p id="sessionStatus">Chưa bắt đầu phiên học.</p>
+
+                <button id="startSessionBtn">Bắt đầu học</button>
+                <button id="endSessionBtn">Kết thúc học</button>
+
+                <h3>Lịch sử phiên học</h3>
+                <div id="sessionList"></div>
+            </section>
+        </main>
+
+        <footer>
+            <hr>
+            <p>Học Nhẹ - Học tập mọi lúc, mọi nơi</p>
+        </footer>
+    </div>
+    <script src="lessons.js"></script>
+    <script src="user.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
