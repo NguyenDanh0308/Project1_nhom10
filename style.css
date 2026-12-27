@@ -1,0 +1,45 @@
+
+#currentProfile {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+#netStatus,
+#weakNetBanner {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#progressPill {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+#progressText,
+#storageText,
+#packText,
+#resumeText {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+#progressList p {
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 8px 10px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+#sessionStatus {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+#sessionList p {
+    font-size: 14px;
+    line-height: 1.8;
+    padding: 10px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
