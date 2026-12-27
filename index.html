@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học Nhẹ - Nền tảng học tập</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Screen 01: Create profile -->
+  <main id="screen-create-profile" class="screen screen-centered is-hidden" aria-label="Tạo hồ sơ học tập">
+    <section class="profile-card" aria-labelledby="welcome-title">
+      <header class="welcome-identity">
+        <div class="app-logo" aria-hidden="true">H</div>
+        <h1 id="welcome-title" class="welcome-title">
+          Chào mừng bạn đến với Học Nhẹ
+        </h1>
+        <p class="welcome-subtitle">
+          Tạo hồ sơ cá nhân để bắt đầu lưu trữ tiến độ học tập trên thiết bị này.
+        </p>
+      </header>
+
+      <form class="profile-form" id="create-profile-form" novalidate>
+        <div class="field-group">
+          <span class="field-label" id="avatar-label">Chọn ảnh đại diện</span>
+          <div class="avatar-list" role="radiogroup" aria-labelledby="avatar-label">
+            <button type="button" class="avatar-option is-selected" id="avatar-auto-btn" data-avatar="AUTO" role="radio" aria-checked="true" title="Tự tạo chữ cái đầu theo tên">?</button>
+            <button type="button" class="avatar-option" data-avatar="🎓" role="radio" aria-checked="false" aria-label="Mũ tốt nghiệp">🎓</button>
+            <button type="button" class="avatar-option" data-avatar="📚" role="radio" aria-checked="false" aria-label="Sách vở">📚</button>
+            <button type="button" class="avatar-option" data-avatar="✏️" role="radio" aria-checked="false" aria-label="Bút chì">✏️</button>
+            <button type="button" class="avatar-option" data-avatar="CUSTOM" id="avatar-custom-btn" role="radio" aria-checked="false" title="Tự nhập biểu tượng hoặc chữ cái">+</button>
+          </div>
+          <input
+            id="custom-avatar-input"
+            type="text"
+            class="text-input is-hidden"
+            maxlength="2"
+            placeholder="Nhập 1-2 ký tự hoặc biểu tượng (ví dụ: 😊)"
+          />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="profile-name">Tên hồ sơ / Tên học sinh <span class="required-mark">*</span></label>
+          <input
+            id="profile-name"
+            name="profileName"
+            type="text"
+            class="text-input"
+            placeholder="Nhập tên học sinh"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="grade-level">Chọn lớp học <span class="required-mark">*</span></label>
+          <div class="select-wrapper">
+            <select id="grade-level" name="gradeLevel" class="select-input is-placeholder" required>
+              <option value="" selected>Chọn lớp</option>
+              <option value="6">Lớp 6</option>
+              <option value="7">Lớp 7</option>
+              <option value="8">Lớp 8</option>
+              <option value="9">Lớp 9</option>
+            </select>
+            <span class="select-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+
+        <p id="create-error-msg" class="form-error is-hidden" role="alert"></p>
+
+        <button type="submit" class="submit-button">Tạo hồ sơ &amp; Bắt đầu</button>
+      </form>
+
+      <div class="create-footer">
+        <p class="footer-note">Dữ liệu được lưu an toàn trên thiết bị này.</p>
+        <button type="button" id="back-to-choose-btn" class="text-link-btn is-hidden">
+          ← Quay lại chọn hồ sơ
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Screen 02: Choose profile -->
+  <main id="screen-choose-profile" class="screen screen-choose is-hidden" aria-label="Chọn hồ sơ học tập">
+    <div class="choose-content">
+      <div class="choose-header-row">
+        <div>
+          <h1 class="choose-title">Chọn hồ sơ học tập</h1>
+          <p class="choose-subtitle">Chọn hồ sơ để tiếp tục học hoặc tạo hồ sơ mới.</p>
+        </div>
+        <div class="backup-actions">
+          <button type="button" id="export-backup-btn" class="btn-secondary btn-compact">Xuất sao lưu</button>
+          <button type="button" id="import-backup-btn" class="btn-secondary btn-compact">Nhập sao lưu</button>
+          <input type="file" id="import-backup-file" accept=".json,application/json" class="is-hidden" />
+        </div>
+      </div>
+
+      <div class="profile-cards-grid" id="profile-cards-grid">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Screen 03: Learning workspace -->
+  <div id="screen-workspace" class="screen screen-workspace is-hidden" aria-label="Không gian học tập">
+    <header class="top-nav">
+      <div class="brand-mark">
+        <div class="nav-logo" aria-hidden="true">H</div>
+        <span class="brand-name">Học Nhẹ</span>
+      </div>
+      <div class="nav-center-group">
+        <span class="nav-center-title" id="workspace-nav-lesson">Danh sách bài học</span>
+        <span class="net-status-pill" id="netStatus">Đang trực tuyến</span>
+      </div>
+      <button type="button" class="profile-switcher" id="workspace-profile-switcher" aria-label="Chuyển hồ sơ">
+        <span class="switcher-avatar" id="workspace-avatar">MA</span>
+        <span class="switcher-meta">
+          <span class="switcher-name" id="workspace-profile-name">Minh Anh</span>
+          <span class="switcher-action">Chuyển hồ sơ ⌄</span>
+        </span>
+      </button>
+    </header>
+
+    <div id="weakNetBanner" class="weak-net-banner is-hidden" role="status">
+      Kết nối mạng yếu hoặc đang ngoại tuyến. Bạn vẫn có thể học các bài đã tải về máy.
+    </div>
+
+    <div class="workspace-body">
+      <aside class="curriculum-sidebar" aria-label="Tiến độ và điều hướng">
+        <h2 class="sidebar-title">Tiến độ hồ sơ</h2>
+        <p class="sidebar-progress-text" id="sidebar-progress-text">0% hoàn thành</p>
+        <div class="sidebar-progress-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sidebar-progress-meter">
+          <div class="sidebar-progress-fill" id="sidebar-progress-fill" style="width: 0%"></div>
+        </div>
+        <p class="sidebar-offline-stat" id="sidebar-offline-stat">Đã tải 0 bài học offline</p>
+
+        <div class="sidebar-divider"></div>
+
+        <h3 class="sidebar-section-title">Chọn môn học</h3>
+        <div class="sidebar-subjects" id="sidebar-subjects">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-session-box">
+          <p class="sidebar-session-label" id="session-status-text">Phiên học đang diễn ra</p>
+          <button type="button" id="end-session-sidebar-btn" class="btn-secondary btn-full">
+            Kết thúc phiên học
+          </button>
+        </div>
+      </aside>
+
+      <main class="learning-area">
+        <!-- Sub-view A: Chọn môn -> Chọn bài & Quản lý tải offline -->
+        <section id="catalog-view" class="catalog-view" aria-label="Danh sách bài học">
+          <div class="workspace-status-row">
+            <h1 class="workspace-heading">Chọn môn &amp; Bài học</h1>
+            <div class="autosave-badge" id="autosave-badge-catalog">
+              <span class="autosave-check" aria-hidden="true">✓</span>
+              <span class="autosave-text" id="autosave-text-catalog">Đã lưu tiến độ vào hồ sơ</span>
+            </div>
+          </div>
+
+          <div class="catalog-toolbar">
+            <input
+              type="text"
+              id="searchInput"
+              class="text-input search-input"
+              placeholder="Tìm kiếm bài học theo tên hoặc môn..."
+            />
+            <label class="offline-checkbox-label">
+              <input type="checkbox" id="offlineOnly" />
+              <span>Chỉ hiện bài đã tải offline</span>
+            </label>
+          </div>
+
+          <div class="subject-filters" id="filters">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <div class="offline-pack-card">
+            <div class="offline-pack-info">
+              <p class="offline-pack-title" id="storageText">Chưa tải bài nào về máy.</p>
+              <p class="offline-pack-desc" id="packText"></p>
+            </div>
+            <div class="offline-pack-actions">
+              <button type="button" id="downloadAllBtn" class="btn-primary btn-compact">Tải tất cả bài</button>
+              <button type="button" id="clearDownloadsBtn" class="btn-secondary btn-compact">Xóa bài đã tải</button>
+            </div>
+          </div>
+
+          <div id="resumeBox" class="resume-banner is-hidden">
+            <span id="resumeText" class="resume-text"></span>
+            <button type="button" id="resumeBtn" class="btn-primary btn-compact">Tiếp tục học</button>
+          </div>
+
+          <div id="lessonGrid" class="lesson-grid">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <p id="emptyText" class="empty-state is-hidden">Không tìm thấy bài học phù hợp.</p>
+        </section>
+
+        <!-- Sub-view B: Đọc bài (chữ/ví dụ nhẹ) -> Trả lời -> Đúng/Sai -> Giải thích -> Câu tiếp -->
+        <section id="lesson-view" class="lesson-view is-hidden" aria-label="Chi tiết bài học">
+          <div class="workspace-status-row">
+            <button type="button" id="backBtn" class="btn-secondary btn-compact">← Quay lại danh sách bài</button>
+            <div class="lesson-top-actions">
+              <button type="button" id="lvDownloadBtn" class="btn-secondary btn-compact">Tải bài offline</button>
+              <div class="autosave-badge">
+                <span class="autosave-check" aria-hidden="true">✓</span>
+                <span class="autosave-text" id="autosave-text">Đã lưu tiến độ vào hồ sơ</span>
+              </div>
+            </div>
+          </div>
+
+          <article class="lesson-card" aria-labelledby="lvTitle">
+            <div class="card-heading-row">
+              <div>
+                <span class="lesson-subject-tag" id="lvSubject">Toán</span>
+                <h2 class="card-title" id="lvTitle">Tên bài học</h2>
+              </div>
+              <span class="card-meta" id="lvMeta">8 phút</span>
+            </div>
+
+            <div class="lesson-goal-box" id="lvGoalBox">
+              <strong>Mục tiêu:</strong> <span id="lvGoal"></span>
+            </div>
+
+            <div class="lesson-text-body" id="lvBody">
+              <!-- Lightweight text paragraphs for weak networks -->
+            </div>
+
+            <div class="lesson-subbox" id="lvExampleBox">
+              <h3 class="subbox-title">Ví dụ minh họa</h3>
+              <ul class="subbox-list" id="lvExamples"></ul>
+            </div>
+
+            <div class="lesson-subbox" id="lvPointsBox">
+              <h3 class="subbox-title">Điểm cần nhớ</h3>
+              <ul class="subbox-list" id="lvPoints"></ul>
+            </div>
+          </article>
+
+          <section class="exercise-card" aria-labelledby="exercise-card-title">
+            <div class="card-heading-row">
+              <h2 class="card-title" id="exercise-card-title">Bài tập tương tác</h2>
+              <span class="exercise-counter" id="exercise-counter">Câu hỏi 01 / 03</span>
+            </div>
+
+            <p class="exercise-question" id="exercise-question"></p>
+
+            <div class="answer-options" id="answer-options" role="radiogroup" aria-labelledby="exercise-question">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <div class="hint-row">
+              <button type="button" id="hint-btn" class="text-link-btn">Xem gợi ý</button>
+              <p id="hint-text" class="quiz-hint is-hidden"></p>
+            </div>
+
+            <div id="quiz-feedback" class="quiz-feedback is-hidden" role="status"></div>
+
+            <div class="quiz-action-row">
+              <button type="button" class="check-answer-btn" id="check-answer-btn">Kiểm tra đáp án</button>
+              <button type="button" class="btn-primary is-hidden" id="next-question-btn">Câu tiếp theo →</button>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Screen 04: Continue activity modal -->
+  <div id="modal-continue-activity" class="modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-continue-title">
+    <div class="continue-modal">
+      <div class="modal-close-row">
+        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Đóng hộp thoại">×</button>
+      </div>
+      <h2 class="modal-title" id="modal-continue-title">
+        Hoàn thành bài tập! Bạn muốn tiếp tục hoạt động?
+      </h2>
+      <div class="modal-xp-badge" id="modal-xp-badge">
+        Kết quả đã được lưu vào hồ sơ
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="modal-continue-btn">Tiếp tục học</button>
+        <button type="button" class="btn-secondary" id="modal-switch-profile-btn">Chuyển hồ sơ</button>
+        <button type="button" class="btn-secondary" id="modal-end-session-btn">Kết thúc</button>
+      </div>
+      <p class="modal-footer-note">Kết thúc phiên sẽ mở tóm tắt hoạt động học tập.</p>
+    </div>
+  </div>
+
+  <!-- Screen 05: Session summary -->
+  <div id="screen-session-summary" class="screen screen-summary is-hidden" aria-label="Tóm tắt phiên học">
+    <header class="top-nav">
+      <div class="brand-mark">
+        <div class="nav-logo" aria-hidden="true">H</div>
+        <span class="brand-name">Học Nhẹ</span>
+      </div>
+      <div class="nav-center-title">Tóm tắt phiên học</div>
+      <div class="profile-switcher profile-switcher-static">
+        <span class="switcher-avatar" id="summary-avatar">MA</span>
+        <span class="switcher-meta">
+          <span class="switcher-name" id="summary-profile-name">Minh Anh</span>
+          <span class="switcher-action">Hồ sơ hiện tại</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="summary-content">
+      <section class="summary-card" aria-labelledby="summary-title">
+        <div class="summary-checkmark" aria-hidden="true">✓</div>
+        <h1 class="summary-title" id="summary-title">Phiên học đã kết thúc</h1>
+        <p class="summary-subtitle" id="summary-subtitle">
+          Tiến độ học tập của bạn đã được cập nhật trên thiết bị này.
+        </p>
+        <div class="summary-xp-badge" id="summary-xp-badge">+0 điểm đúng</div>
+
+        <div class="summary-details">
+          <div class="summary-detail-row">
+            <span class="detail-label">Bài học gần nhất</span>
+            <span class="detail-value" id="summary-lesson-name">—</span>
+          </div>
+          <div class="summary-detail-row">
+            <span class="detail-label">Số bài hoàn thành trong phiên</span>
+            <span class="detail-value" id="summary-exercises-count">0 bài học</span>
+          </div>
+          <div class="summary-detail-row">
+            <span class="detail-label">Tiến độ hồ sơ</span>
+            <span class="detail-value" id="summary-progress-status">0% hoàn thành</span>
+          </div>
+        </div>
+
+        <div class="summary-local-save">
+          <span class="autosave-check" aria-hidden="true">✓</span>
+          <span class="autosave-text" id="summary-save-text">Đã lưu cục bộ vào hồ sơ</span>
+        </div>
+
+        <div class="summary-actions">
+          <button type="button" class="btn-primary" id="summary-continue-btn">Tiếp tục học</button>
+          <button type="button" class="btn-secondary" id="summary-switch-btn">Thoát (Chuyển hồ sơ)</button>
+        </div>
+
+        <p class="summary-footer-note">Bạn có thể quay lại bài học bất cứ lúc nào.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="lessons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
