@@ -429,7 +429,7 @@ class ProfileStore {
       this.storage.write(ProfileStore.STORAGE_SESSIONS, this.sessions);
     }
 
-    return { user, attempts };
+    return user;
   }
 
   endCurrentSession() {
