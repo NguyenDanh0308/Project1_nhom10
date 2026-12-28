@@ -1,4 +1,4 @@
-const CACHE_NAME = "hoc-nhe-v2";
+const CACHE_NAME = "hoc-nhe-v6";
 
 const APP_FILES = [
   "./",
@@ -59,20 +59,18 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
+  // Network-first with cache fallback for local assets so updates apply immediately when online
   event.respondWith(
-    caches.match(request).then(function (cachedResponse) {
-      if (cachedResponse) {
-        return cachedResponse;
+    fetch(request).then(function (response) {
+      if (response && response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(function (cache) {
+          cache.put(request, copy);
+        });
       }
-      return fetch(request).then(function (response) {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(function (cache) {
-            cache.put(request, copy);
-          });
-        }
-        return response;
-      });
+      return response;
+    }).catch(function () {
+      return caches.match(request);
     })
   );
 });
