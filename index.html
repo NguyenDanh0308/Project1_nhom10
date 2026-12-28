@@ -304,6 +304,12 @@
               <span class="exercise-counter tabular" id="exercise-counter">Câu 1 / 3</span>
             </div>
 
+            <div id="last-attempt-bar" class="last-attempt-bar is-hidden">
+              <span id="last-attempt-meta" class="last-attempt-meta tabular"></span>
+              <button type="button" id="toggle-last-review-btn" class="text-link-btn">Xem lại lần trước</button>
+            </div>
+            <div id="last-attempt-review" class="review-list is-hidden"></div>
+
             <p class="exercise-question" id="exercise-question"></p>
 
             <div class="answer-options" id="answer-options" role="radiogroup" aria-labelledby="exercise-question">
@@ -342,6 +348,7 @@
       <div class="modal-xp-badge tabular" id="modal-xp-badge">
         Kết quả đã được lưu vào hồ sơ
       </div>
+      <div id="modal-review-list" class="review-list modal-review-list"></div>
       <div class="modal-actions">
         <button type="button" class="btn-primary" id="modal-continue-btn">Tiếp tục học</button>
         <button type="button" class="btn-secondary" id="modal-switch-profile-btn">Chuyển hồ sơ</button>

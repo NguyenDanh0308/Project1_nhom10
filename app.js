@@ -429,7 +429,7 @@ class ProfileStore {
       this.storage.write(ProfileStore.STORAGE_SESSIONS, this.sessions);
     }
 
-    return user;
+    return { user, attempts };
   }
 
   endCurrentSession() {
@@ -477,6 +477,12 @@ class ProfileStore {
     return this.lessonRepo.findById(lastId);
   }
 
+  getLessonProgress(lessonId) {
+    return this.progressList.find(
+      (p) => p.userId === this.currentUserId && p.lessonId === lessonId
+    ) || null;
+  }
+
   getDraftAnswers(lesson) {
     const saved = this.storage.readObject(this.userKey(`draft-${lesson.id}`));
     return lesson.quiz.map((_, qi) =>
@@ -519,16 +525,18 @@ class ProfileStore {
     user.lastActiveAt = new Date().toISOString();
     this.storage.write(ProfileStore.STORAGE_USERS, this.users);
 
+    let attempts = 1;
     const progEntry = this.progressList.find(
       (p) => p.userId === this.currentUserId && p.lessonId === lesson.id
     );
     if (progEntry) {
+      attempts = (progEntry.attempts || 1) + 1;
       progEntry.score = bestScore;
       progEntry.totalQuestions = graded.total;
       progEntry.completed = progEntry.completed || graded.passed;
       progEntry.currentQuestion = graded.total;
       progEntry.answers = answers.slice();
-      progEntry.attempts = (progEntry.attempts || 1) + 1;
+      progEntry.attempts = attempts;
       progEntry.updatedAt = new Date().toISOString();
     } else {
       this.progressList.push({
@@ -565,7 +573,7 @@ class ProfileStore {
       }
     }
 
-    return user;
+    return { user, attempts };
   }
 
   exportBackup() {
@@ -769,6 +777,7 @@ class HocNheApp {
     document.getElementById("hint-btn").addEventListener("click", () => this.handleToggleHint());
     document.getElementById("check-answer-btn").addEventListener("click", () => this.handleCheckAnswer());
     document.getElementById("next-question-btn").addEventListener("click", () => this.handleNextQuestion());
+    document.getElementById("toggle-last-review-btn").addEventListener("click", () => this.handleToggleLastReview());
 
     // Screen 04: Modal
     document.getElementById("modal-close-btn").addEventListener("click", () => {
@@ -1170,6 +1179,8 @@ class HocNheApp {
       const isDown = this.lessonRepo.isDownloaded(lesson.id);
       const isDone = user && (user.completedLessons || []).includes(lesson.id);
       const scoreObj = user && (user.scores || []).find((s) => s.lessonId === lesson.id);
+      const progEntry = this.profileStore.getLessonProgress(lesson.id);
+      const attemptsCount = progEntry && progEntry.attempts ? progEntry.attempts : 0;
       const lockedOffline = offlineMode && !isDown;
 
       const card = document.createElement("article");
@@ -1187,6 +1198,7 @@ class HocNheApp {
             ? `<span class="status-chip chip-offline">Đã tải offline</span>`
             : `<span class="status-chip chip-online-only">${offlineMode ? "Cần mạng" : "Chưa tải"}</span>`}
           ${scoreObj ? `<span class="status-chip chip-score">${scoreObj.score}/${scoreObj.totalQuestions}</span>` : ""}
+          ${attemptsCount > 0 ? `<span class="status-chip chip-score">${attemptsCount} lần</span>` : ""}
         </div>
         <div class="catalog-card-actions">
           <button type="button" class="btn-primary btn-compact" data-open="${TextUtils.escapeHtml(lesson.id)}">
@@ -1302,6 +1314,7 @@ class HocNheApp {
 
     this.syncLessonDownloadButton();
     this.renderWorkspaceHeader();
+    this.renderLastAttemptReview(lesson);
     this.renderCurrentQuestion();
 
     this.catalogView.classList.add("is-hidden");
@@ -1421,23 +1434,82 @@ class HocNheApp {
     }
   }
 
+  renderReviewListHtml(lesson, answers) {
+    const safeAnswers = Array.isArray(answers) ? answers : [];
+    return lesson.quiz
+      .map((item, idx) => {
+        const chosen = safeAnswers[idx];
+        const isCorrect = chosen === item.answer;
+        const chosenText =
+          chosen !== undefined && chosen !== null && item.options[chosen] !== undefined
+            ? `${"ABCD"[chosen]}. ${item.options[chosen]}`
+            : "Chưa chọn";
+        const correctText = `${"ABCD"[item.answer]}. ${item.options[item.answer]}`;
+        const detailHtml = isCorrect
+          ? `<p class="review-item-detail">Đáp án: ${TextUtils.escapeHtml(correctText)}</p>`
+          : `<p class="review-item-detail">Bạn chọn: ${TextUtils.escapeHtml(chosenText)} · Đúng: ${TextUtils.escapeHtml(correctText)}</p>${item.explanation ? `<p class="review-item-explain">${TextUtils.escapeHtml(item.explanation)}</p>` : ""}`;
+
+        return `
+          <div class="review-item ${isCorrect ? "is-correct" : "is-wrong"}">
+            <div class="review-item-header">
+              <span class="review-item-title">Câu ${idx + 1}: ${TextUtils.escapeHtml(item.q)}</span>
+              <span class="review-item-badge">${isCorrect ? "Đúng" : "Sai"}</span>
+            </div>
+            ${detailHtml}
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  renderLastAttemptReview(lesson) {
+    const bar = document.getElementById("last-attempt-bar");
+    const meta = document.getElementById("last-attempt-meta");
+    const list = document.getElementById("last-attempt-review");
+    const toggleBtn = document.getElementById("toggle-last-review-btn");
+    const prog = this.profileStore.getLessonProgress(lesson.id);
+
+    if (!prog || !prog.attempts) {
+      bar.classList.add("is-hidden");
+      list.classList.add("is-hidden");
+      list.innerHTML = "";
+      return;
+    }
+
+    meta.textContent = `Đã làm ${prog.attempts} lần · Điểm cao nhất ${prog.score}/${prog.totalQuestions}`;
+    list.innerHTML = this.renderReviewListHtml(lesson, prog.answers);
+    list.classList.add("is-hidden");
+    toggleBtn.textContent = "Xem lại lần trước";
+    bar.classList.remove("is-hidden");
+  }
+
+  handleToggleLastReview() {
+    const list = document.getElementById("last-attempt-review");
+    const toggleBtn = document.getElementById("toggle-last-review-btn");
+    const hidden = list.classList.toggle("is-hidden");
+    toggleBtn.textContent = hidden ? "Xem lại lần trước" : "Ẩn xem lại";
+  }
+
   finishQuiz() {
     const graded = this.quizEngine.grade();
-    const user = this.profileStore.recordQuizResult(
+    const result = this.profileStore.recordQuizResult(
       this.currentLesson,
       this.quizEngine.answers,
       graded
     );
-    if (!user) return;
+    if (!result || !result.user) return;
 
     this.updateWorkspaceProgress();
     this.renderLessonGrid();
+    this.renderLastAttemptReview(this.currentLesson);
 
     document.getElementById("modal-continue-title").textContent = graded.passed
       ? "Hoàn thành bài tập"
       : `Đạt ${graded.correct}/${graded.total} câu (cần từ ${graded.passMark} câu)`;
     document.getElementById("modal-xp-badge").textContent =
-      `${graded.correct}/${graded.total} câu đúng · Đã lưu vào hồ sơ ${user.name}`;
+      `${graded.correct}/${graded.total} câu đúng · Lần làm thứ ${result.attempts} · Đã lưu vào hồ sơ ${result.user.name}`;
+    document.getElementById("modal-review-list").innerHTML =
+      this.renderReviewListHtml(this.currentLesson, this.quizEngine.answers);
     this.modalContinue.classList.remove("is-hidden");
   }
 
