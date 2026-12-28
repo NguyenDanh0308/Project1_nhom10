@@ -1,4 +1,4 @@
-const CACHE_NAME = "hoc-nhe-v6";
+const CACHE_NAME = "hoc-nhe-v7";
 
 const APP_FILES = [
   "./",

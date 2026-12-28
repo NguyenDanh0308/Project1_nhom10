@@ -301,7 +301,7 @@
     "quiz": [
       {
         "q": "Số nào sau đây KHÔNG phải số hữu tỉ?",
-        "options": ["0,25", "-3", "1/0", "2 1/3"],
+        "options": ["0,25", "-3", "1/0", "2⅓"],
         "answer": 2,
         "hint": "Điều kiện mẫu số của phân số a/b là gì?",
         "explanation": "1/0 có mẫu số bằng 0 nên không xác định, không phải số hữu tỉ."
