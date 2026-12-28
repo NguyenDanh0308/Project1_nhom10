@@ -688,6 +688,7 @@ body {
 .brand-mark {
   display: flex;
   align-items: center;
+  height: 40px;
   gap: 8px;
   flex-shrink: 0;
 }
@@ -733,12 +734,14 @@ body {
 .net-status-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  height: 28px;
   font-size: 12px;
   font-weight: 500;
   color: var(--text-secondary);
-  padding: 4px 8px;
+  padding: 0 10px;
   border-radius: var(--radius-tag);
+  border: 1px solid transparent;
   background-color: var(--bg-raised);
   white-space: nowrap;
 }
@@ -751,19 +754,24 @@ body {
 .sim-offline-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   font-family: inherit;
   font-size: 12px;
   font-weight: 500;
-  height: 32px;
-  padding: 0 12px;
-  border-radius: var(--radius-control);
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--radius-tag);
   background-color: transparent;
   color: var(--text-secondary);
   border: 1px solid var(--hairline-strong);
   cursor: pointer;
   white-space: nowrap;
   transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.sim-offline-btn .icon {
+  width: 14px;
+  height: 14px;
 }
 
 .sim-offline-btn:hover {
@@ -794,7 +802,8 @@ body {
   background-color: transparent;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-control);
-  padding: 4px 12px 4px 4px;
+  height: 40px;
+  padding: 0 10px 0 4px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -814,8 +823,8 @@ body {
 }
 
 .switcher-avatar {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: var(--radius-tag);
   background-color: var(--bg-raised);
   display: flex;
